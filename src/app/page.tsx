@@ -49,6 +49,15 @@ export default function HomePage() {
       if (seen !== "true") {
         setGuideStep(0);
       }
+      const savedBlocked = window.localStorage.getItem(
+        "guardrail_vault_blocked_logs"
+      );
+      if (savedBlocked) {
+        const parsed = JSON.parse(savedBlocked) as BlockedLogItem[];
+        if (Array.isArray(parsed)) {
+          setBlockedLogs(parsed);
+        }
+      }
     } catch {
       setGuideStep(0);
     }
@@ -150,21 +159,32 @@ export default function HomePage() {
           ...result,
           reason: friendlyReason,
         });
-        setBlockedLogs((prev) => [
-          {
-            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-            recipientName: result.recipientName,
-            recipientAddress: result.recipientAddress,
-            amountAvax: result.amountAvax,
-            memo: result.memo,
-            reason: friendlyReason,
-            txHash: result.txHash,
-            recordedOnChain: result.recordedOnChain,
-            timestamp: result.timestamp,
-            status: "Blocked",
-          },
-          ...prev,
-        ]);
+        setBlockedLogs((prev) => {
+          const next: BlockedLogItem[] = [
+            {
+              id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+              recipientName: result.recipientName,
+              recipientAddress: result.recipientAddress,
+              amountAvax: result.amountAvax,
+              memo: result.memo,
+              reason: friendlyReason,
+              txHash: result.txHash,
+              recordedOnChain: result.recordedOnChain,
+              timestamp: result.timestamp,
+              status: "Blocked",
+            },
+            ...prev,
+          ];
+          try {
+            window.localStorage.setItem(
+              "guardrail_vault_blocked_logs",
+              JSON.stringify(next)
+            );
+          } catch {
+            // Ignore storage failures
+          }
+          return next;
+        });
       }
 
       await loadStatus(false);
