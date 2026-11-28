@@ -15,8 +15,8 @@ export type {
 };
 
 const FUJI_RPC_FALLBACKS = [
-  DEFAULT_FUJI_RPC,
   "https://avalanche-fuji-c-chain-rpc.publicnode.com",
+  DEFAULT_FUJI_RPC,
   "https://ava-testnet.public.blastapi.io/ext/bc/C/rpc",
 ];
 
@@ -25,7 +25,27 @@ export function getFujiProvider(rpcUrlOverride?: string): ethers.JsonRpcProvider
     rpcUrlOverride ||
     process.env.AVALANCHE_FUJI_RPC?.trim() ||
     DEFAULT_FUJI_RPC;
-  return new ethers.JsonRpcProvider(rpcUrl);
+  const req = new ethers.FetchRequest(rpcUrl);
+  req.timeout = 6000;
+  return new ethers.JsonRpcProvider(req, undefined, { staticNetwork: true });
+}
+
+export async function getHealthyFujiProvider(): Promise<ethers.JsonRpcProvider> {
+  const primary = process.env.AVALANCHE_FUJI_RPC?.trim();
+  const candidates = Array.from(
+    new Set([...(primary ? [primary] : []), ...FUJI_RPC_FALLBACKS])
+  );
+
+  for (const url of candidates) {
+    try {
+      const provider = getFujiProvider(url);
+      await provider.getBlockNumber();
+      return provider;
+    } catch {
+      // Try next Fuji RPC
+    }
+  }
+  return getFujiProvider(FUJI_RPC_FALLBACKS[0]);
 }
 
 export function getVaultAddress(): string | null {

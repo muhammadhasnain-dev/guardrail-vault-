@@ -102,11 +102,15 @@ export default function HomePage() {
     setSubmitting(true);
     setAgentError(null);
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 25000);
+
     try {
       const res = await fetch("/api/agent", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: trimmed, recordOnChain }),
+        signal: controller.signal,
       });
 
       const json = await res.json();
@@ -161,10 +165,15 @@ export default function HomePage() {
 
       await loadStatus(false);
     } catch (err) {
-      setAgentError(
-        err instanceof Error ? err.message : "Network error calling agent."
-      );
+      if (err instanceof Error && err.name === "AbortError") {
+        setAgentError("Request timed out waiting for Gemini or Fuji RPC. Please try again.");
+      } else {
+        setAgentError(
+          err instanceof Error ? err.message : "Network error calling agent."
+        );
+      }
     } finally {
+      clearTimeout(timeoutId);
       setSubmitting(false);
     }
   }

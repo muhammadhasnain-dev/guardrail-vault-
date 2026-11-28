@@ -4,11 +4,12 @@ import { ethers } from "ethers";
 import { GUARDRAIL_VAULT_ABI } from "@/lib/vaultAbi";
 import {
   fetchVaultDashboardState,
-  getFujiProvider,
+  getHealthyFujiProvider,
   getVaultAddress,
 } from "@/lib/vaultServer";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 interface AgentRequestBody {
   prompt?: string;
@@ -155,7 +156,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const provider = getFujiProvider();
+    const provider = await getHealthyFujiProvider();
     const normalizedKey = agentKey.startsWith("0x") ? agentKey : `0x${agentKey}`;
     const agentWallet = new ethers.Wallet(normalizedKey, provider);
     const vaultAsAgent = new ethers.Contract(
@@ -175,44 +176,44 @@ export async function POST(req: NextRequest) {
 
     const ai = new GoogleGenAI({ apiKey: geminiKey });
 
-    const modelCandidates = [
-      "gemini-3.8-flash",
-      "gemini-3.8-flash",
-      "gemini-3.8-flash-lite",
-      "gemini-3.8-pro",
-    ];
+    const modelCandidates = ["gemini-3.8-flash", "gemini-3.8-flash-lite"];
 
     let response: Awaited<ReturnType<typeof ai.models.generateContent>> | null =
       null;
     let lastGeminiErr: unknown = null;
 
-    for (let i = 0; i < modelCandidates.length; i++) {
-      const modelName = modelCandidates[i];
+    for (const modelName of modelCandidates) {
       try {
-        if (i === 1) {
-          await new Promise((resolve) => setTimeout(resolve, 600));
-        }
-        response = await ai.models.generateContent({
-          model: modelName,
-          contents: prompt,
-          config: {
-            systemInstruction: [
-              "You are the Guardrail Vault payment assistant.",
-              "Known recipient directory: " + directoryText + ".",
-              "When the user asks to pay or send AVAX to anyone (whether a known name, an unknown name, or a 0x address, and regardless of the amount), ALWAYS call the agentPay tool directly.",
-              "Do NOT refuse payments yourself and do NOT enforce spending limits—the Avalanche smart contract enforces all security rules.",
-              "When the user asks about the vault balance, limits, recipients, or status, call getVaultStatus.",
-            ].join(" "),
-            tools: [
-              {
-                functionDeclarations: [
-                  agentPayDeclaration,
-                  getVaultStatusDeclaration,
-                ],
-              },
-            ],
-          },
-        });
+        const timeoutPromise = new Promise<never>((_, reject) =>
+          setTimeout(
+            () => reject(new Error("Gemini request timed out (503)")),
+            8000
+          )
+        );
+        response = await Promise.race([
+          ai.models.generateContent({
+            model: modelName,
+            contents: prompt,
+            config: {
+              systemInstruction: [
+                "You are the Guardrail Vault payment assistant.",
+                "Known recipient directory: " + directoryText + ".",
+                "When the user asks to pay or send AVAX to anyone (whether a known name, an unknown name, or a 0x address, and regardless of the amount), ALWAYS call the agentPay tool directly.",
+                "Do NOT refuse payments yourself and do NOT enforce spending limits—the Avalanche smart contract enforces all security rules.",
+                "When the user asks about the vault balance, limits, recipients, or status, call getVaultStatus.",
+              ].join(" "),
+              tools: [
+                {
+                  functionDeclarations: [
+                    agentPayDeclaration,
+                    getVaultStatusDeclaration,
+                  ],
+                },
+              ],
+            },
+          }),
+          timeoutPromise,
+        ]);
         break;
       } catch (err) {
         lastGeminiErr = err;
@@ -222,7 +223,8 @@ export async function POST(req: NextRequest) {
           msg.includes("UNAVAILABLE") ||
           msg.includes("429") ||
           msg.includes("404") ||
-          msg.includes("NOT_FOUND");
+          msg.includes("NOT_FOUND") ||
+          msg.includes("timed out");
         if (!isTransient) {
           throw err;
         }
