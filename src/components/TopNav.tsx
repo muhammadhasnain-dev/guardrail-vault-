@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   RefreshCw,
   ExternalLink,
@@ -15,7 +15,17 @@ import {
 } from "lucide-react";
 import type { VaultStatusPayload } from "@/types/vault";
 import { explorerAddressUrl } from "@/lib/vaultAbi";
-import { formatSyncTime, shortAddr } from "@/lib/format";
+import { shortAddr } from "@/lib/format";
+
+function formatSyncedAgo(syncedAtMs: number, nowMs: number): string {
+  const diffSec = Math.max(0, Math.floor((nowMs - syncedAtMs) / 1000));
+  if (diffSec < 3) return "just now";
+  if (diffSec < 60) return `${diffSec}s ago`;
+  const mins = Math.floor(diffSec / 60);
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  return `${hrs}h ago`;
+}
 
 interface TopNavProps {
   data: VaultStatusPayload | null;
@@ -51,6 +61,14 @@ export function TopNav({
   onOpenGuide,
 }: TopNavProps) {
   const [setupOpen, setSetupOpen] = useState(false);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setNowMs(Date.now());
+    }, 1000);
+    return () => clearInterval(id);
+  }, []);
 
   const missingSet = new Set(data?.missingEnv ?? []);
   const isConfigured = Boolean(
@@ -187,8 +205,8 @@ export function TopNav({
               <span className={`h-1.5 w-1.5 rounded-full ${syncStatus.dot}`} />
               <span className="hidden sm:inline">{syncStatus.label}</span>
               {data?.syncedAt && (
-                <span className="hidden text-slate-400 md:inline">
-                  · {formatSyncTime(data.syncedAt)}
+                <span className="hidden text-slate-400 tabular-nums md:inline">
+                  · {formatSyncedAgo(data.syncedAt, nowMs)}
                 </span>
               )}
             </span>
