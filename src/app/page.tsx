@@ -58,6 +58,15 @@ export default function HomePage() {
           setBlockedLogs(parsed);
         }
       }
+      const savedApproved = window.localStorage.getItem(
+        "guardrail_vault_approved_logs"
+      );
+      if (savedApproved) {
+        const parsedApproved = JSON.parse(savedApproved) as TransactionRecord[];
+        if (Array.isArray(parsedApproved)) {
+          setSessionApprovedLogs(parsedApproved);
+        }
+      }
     } catch {
       setGuideStep(0);
     }
@@ -137,20 +146,31 @@ export default function HomePage() {
       setLastResult(result);
 
       if (result.kind === "payment" && result.outcome === "approved") {
-        setSessionApprovedLogs((prev) => [
-          {
-            id: `approved-${result.txHash || Date.now()}`,
-            description: result.memo || "Approved payment",
-            recipientName: result.recipientName,
-            recipientAddress: result.recipientAddress,
-            amountAvax: result.amountAvax,
-            timestamp: result.timestamp,
-            status: "Approved",
-            detail: "Confirmed on Fuji",
-            txHash: result.txHash,
-          },
-          ...prev,
-        ]);
+        setSessionApprovedLogs((prev) => {
+          const next: TransactionRecord[] = [
+            {
+              id: `approved-${result.txHash || Date.now()}`,
+              description: result.memo || "Approved payment",
+              recipientName: result.recipientName,
+              recipientAddress: result.recipientAddress,
+              amountAvax: result.amountAvax,
+              timestamp: result.timestamp,
+              status: "Approved",
+              detail: "Confirmed on Fuji",
+              txHash: result.txHash,
+            },
+            ...prev,
+          ];
+          try {
+            window.localStorage.setItem(
+              "guardrail_vault_approved_logs",
+              JSON.stringify(next)
+            );
+          } catch {
+            // Ignore storage failures
+          }
+          return next;
+        });
       }
 
       if (result.kind === "payment" && result.outcome === "blocked") {

@@ -44,13 +44,13 @@ export function RecentTransactions({
           <p className="text-base font-medium text-slate-200">
             {isConfigured
               ? approvedCount > 0
-                ? "Payments made this session will appear here after you click Sync Chain."
+                ? `${approvedCount} payment${approvedCount === 1 ? "" : "s"} approved on-chain earlier.`
                 : "No transactions recorded yet"
               : "Connect your Fuji contract to load transaction history"}
           </p>
           <p className="mt-1 text-sm text-slate-400">
             {isConfigured
-              ? "Run a payment or guardrail test above to see live records here."
+              ? "New payments and blocked attempts appear here live with Explorer links."
               : "Real on-chain payments and blocked attempts will appear here."}
           </p>
         </div>
