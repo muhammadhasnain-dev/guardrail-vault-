@@ -176,7 +176,11 @@ export async function POST(req: NextRequest) {
 
     const ai = new GoogleGenAI({ apiKey: geminiKey });
 
-    const modelCandidates = ["gemini-3.8-flash", "gemini-3.8-flash-lite"];
+    const modelCandidates = [
+      "gemini-3.8-flash",
+      "gemini-3.7-flash",
+      "gemini-3.5-flash-lite",
+    ];
 
     let response: Awaited<ReturnType<typeof ai.models.generateContent>> | null =
       null;
@@ -187,7 +191,7 @@ export async function POST(req: NextRequest) {
         const timeoutPromise = new Promise<never>((_, reject) =>
           setTimeout(
             () => reject(new Error("Gemini request timed out (503)")),
-            8000
+            9000
           )
         );
         response = await Promise.race([
