@@ -48,31 +48,31 @@ export function EmergencyKillSwitch({
             : "border-white/[0.08] bg-gradient-to-b from-[#111525] to-[#0b0e17]"
         }`}
       >
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-red-500/15 text-red-300">
               {isFrozen ? (
-                <Lock className="h-4 w-4" />
+                <Lock className="h-4 w-4" aria-hidden="true" />
               ) : (
-                <ShieldAlert className="h-4 w-4" />
+                <ShieldAlert className="h-4 w-4" aria-hidden="true" />
               )}
             </span>
             <div>
-              <h2 className="inline-flex items-center gap-1.5 text-sm font-semibold text-white">
+              <h2 className="inline-flex items-center gap-2 text-lg font-semibold text-white">
                 Emergency Kill Switch
                 <InfoTooltip
                   label="Emergency Kill Switch"
                   text="Freezes all AI spending immediately with one signature from your Owner wallet."
                 />
               </h2>
-              <p className="text-[11px] text-slate-300">
+              <p className="text-sm text-slate-300">
                 Owner-only circuit breaker
               </p>
             </div>
           </div>
 
           <span
-            className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${
+            className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ${
               !hasStatus
                 ? "bg-amber-500/10 text-amber-200 ring-amber-500/30"
                 : isFrozen
@@ -84,7 +84,7 @@ export function EmergencyKillSwitch({
           </span>
         </div>
 
-        <p className="text-xs leading-relaxed text-slate-300">
+        <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
           {!hasStatus
             ? "Connect your deployed contract to use the on-chain Kill Switch with your Owner wallet."
             : isFrozen
@@ -102,7 +102,7 @@ export function EmergencyKillSwitch({
               setConfirmOpen(true);
             }
           }}
-          className={`mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-45 ${
+          className={`mt-4 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 disabled:cursor-not-allowed disabled:opacity-45 ${
             isFrozen
               ? "bg-emerald-500/20 text-emerald-200 ring-1 ring-emerald-500/40 hover:bg-emerald-500/30"
               : "bg-red-600/90 text-white ring-1 ring-red-500/50 hover:bg-red-600"

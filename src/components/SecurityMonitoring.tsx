@@ -77,12 +77,12 @@ export function SecurityMonitoring({
   return (
     <section className="rounded-2xl border border-white/[0.08] bg-[#0b0e17]/90 p-5">
       {/* Header & Vault Posture */}
-      <div className="mb-3.5 flex items-center justify-between gap-2">
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-          <ShieldCheck className="h-4 w-4 text-indigo-300" />
+      <div className="mb-4 flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
+          <ShieldCheck className="h-5 w-5 text-indigo-300" aria-hidden="true" />
           Security &amp; Monitoring
         </h2>
-        <span className="text-[11px] font-medium text-slate-300">
+        <span className="text-sm font-medium text-slate-300">
           {hasStatus
             ? status!.frozen
               ? "Vault locked"
@@ -92,7 +92,7 @@ export function SecurityMonitoring({
       </div>
 
       {/* Tab Bar */}
-      <div className="mb-4 flex flex-wrap gap-1 rounded-xl border border-white/[0.07] bg-black/40 p-1">
+      <div className="mb-4 flex flex-wrap gap-2 rounded-xl border border-white/[0.07] bg-black/40 p-2">
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
@@ -100,19 +100,19 @@ export function SecurityMonitoring({
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`flex flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-[11px] font-medium transition ${
+              className={`flex min-h-[36px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 ${
                 isActive
                   ? "bg-indigo-500/25 text-white ring-1 ring-indigo-400/35"
-                  : "text-slate-400 hover:text-slate-200"
+                  : "text-slate-300 hover:text-white"
               }`}
             >
               <span>{tab.label}</span>
               {typeof tab.count === "number" && (
                 <span
-                  className={`rounded-full px-1.5 text-[10px] ${
+                  className={`rounded-full px-1.5 text-xs ${
                     tab.id === "attacks" && tab.count > 0
                       ? "bg-red-500/25 text-red-200"
-                      : "bg-white/10 text-slate-300"
+                      : "bg-white/10 text-slate-200"
                   }`}
                 >
                   {tab.count}
@@ -129,17 +129,17 @@ export function SecurityMonitoring({
           {protectionRules.map((rule) => (
             <div
               key={rule.name}
-              className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-black/30 px-3 py-2.5 text-xs"
+              className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-black/30 px-4 py-3 text-sm"
             >
               <div>
                 <p className="font-medium text-slate-200">{rule.name}</p>
-                <p className="text-[11px] text-slate-400">{rule.value}</p>
+                <p className="text-xs text-slate-400">{rule.value}</p>
               </div>
               <span
-                className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                   rule.active
                     ? "bg-emerald-500/15 text-emerald-300"
-                    : "bg-white/[0.06] text-slate-400"
+                    : "bg-white/[0.06] text-slate-300"
                 }`}
               >
                 {rule.active ? "Enforced" : "Standby"}

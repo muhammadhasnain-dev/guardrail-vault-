@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  Shield,
   RefreshCw,
   ExternalLink,
   KeyRound,
@@ -88,16 +87,51 @@ export function TopNav({
     <header className="mb-5 space-y-3">
       <nav className="flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-[#0b0e17]/90 px-4 py-3 backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-500/20 ring-1 ring-white/15">
-            <Shield className="h-4 w-4 text-indigo-200" />
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="text-sm font-bold tracking-tight text-white sm:text-base">
+          <svg
+            width="40"
+            height="40"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+            className="h-10 w-10 shrink-0"
+          >
+            <defs>
+              <linearGradient
+                id="gv-header-bg"
+                x1="0"
+                y1="0"
+                x2="64"
+                y2="64"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stopColor="#6366f1" />
+                <stop offset="100%" stopColor="#3730a3" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#gv-header-bg)" />
+            <path
+              d="M32 12l16 6v13c0 10-6.6 17.6-16 21.5C22.6 48.6 16 41 16 31V18z"
+              fill="#ffffff"
+              fillOpacity="0.12"
+              stroke="#ffffff"
+              strokeWidth="3.5"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M24.5 32.5l5.5 5.5 9.5-10.5"
+              stroke="#ffffff"
+              strokeWidth="4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <div className="flex items-center gap-2">
+            <span className="text-base font-bold tracking-tight text-white sm:text-lg">
               Guardrail Vault
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.05] px-2.5 py-0.5 text-[11px] font-medium text-slate-300 ring-1 ring-white/10">
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/[0.05] px-3 py-1 text-xs font-medium text-slate-300 ring-1 ring-white/10">
               <span
-                className={`h-1.5 w-1.5 rounded-full ${
+                className={`h-2 w-2 rounded-full ${
                   data?.rpcConnected ? "bg-emerald-400" : "bg-slate-400"
                 }`}
               />

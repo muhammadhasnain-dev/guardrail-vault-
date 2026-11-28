@@ -27,28 +27,28 @@ export function RecentTransactions({
     <section className="rounded-2xl border border-white/[0.08] bg-[#0b0e17]/90 p-5">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-base font-semibold text-white">
+          <h2 className="text-lg font-semibold text-white">
             Recent Transactions
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-sm text-slate-300">
             Approved on-chain payments and contract-blocked attempts.
           </p>
         </div>
-        <span className="rounded-full bg-white/[0.05] px-2.5 py-1 text-xs font-medium text-slate-300">
+        <span className="rounded-full bg-white/[0.05] px-3 py-1 text-xs font-medium text-slate-300">
           {transactions.length} {transactions.length === 1 ? "entry" : "entries"}
         </span>
       </div>
 
       {transactions.length === 0 ? (
         <div className="rounded-xl border border-dashed border-white/10 bg-black/25 px-4 py-8 text-center">
-          <p className="text-sm font-medium text-slate-300">
+          <p className="text-base font-medium text-slate-200">
             {isConfigured
               ? approvedCount > 0
                 ? "Payments made this session will appear here after you click Sync Chain."
                 : "No transactions recorded yet"
               : "Connect your Fuji contract to load transaction history"}
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-sm text-slate-400">
             {isConfigured
               ? "Run a payment or guardrail test above to see live records here."
               : "Real on-chain payments and blocked attempts will appear here."}
@@ -57,9 +57,9 @@ export function RecentTransactions({
       ) : (
         <>
           <div className="hidden overflow-x-auto md:block">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-white/[0.08] text-slate-400">
+                <tr className="border-b border-white/[0.08] text-slate-300">
                   <th className="pb-2.5 font-medium">Description / Recipient</th>
                   <th className="pb-2.5 font-medium">Amount</th>
                   <th className="pb-2.5 font-medium">Time</th>
@@ -73,16 +73,16 @@ export function RecentTransactions({
                     <td className="py-3 pr-3">
                       <div className="flex items-center gap-2">
                         {tx.status === "Approved" ? (
-                          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-400" />
+                          <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" aria-hidden="true" />
                         ) : (
-                          <ShieldX className="h-3.5 w-3.5 shrink-0 text-red-400" />
+                          <ShieldX className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
                         )}
                         <div>
                           <p className="font-medium text-white">
                             {tx.description || "AI Agent transfer"} to{" "}
                             <span className="text-slate-200">{tx.recipientName}</span>
                           </p>
-                          <p className="font-mono text-[11px] text-slate-400">
+                          <p className="font-mono text-xs text-slate-400">
                             {shortAddr(tx.recipientAddress)} · {tx.detail}
                           </p>
                         </div>
@@ -96,7 +96,7 @@ export function RecentTransactions({
                     </td>
                     <td className="py-3 pr-3">
                       <span
-                        className={`inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${STATUS_BADGES[tx.status]}`}
+                        className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${STATUS_BADGES[tx.status]}`}
                       >
                         {tx.status}
                       </span>
@@ -107,13 +107,13 @@ export function RecentTransactions({
                           href={explorerTxUrl(tx.txHash)}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 rounded-lg bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10"
+                          className="inline-flex items-center gap-1 rounded-lg bg-white/[0.05] px-2.5 py-1 text-xs font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
                         >
                           Explorer
-                          <ExternalLink className="h-3 w-3" />
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                       ) : (
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-xs text-slate-400">
                           Simulated revert
                         </span>
                       )}

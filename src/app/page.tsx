@@ -251,7 +251,7 @@ export default function HomePage() {
     <div className="relative min-h-screen overflow-x-hidden">
       <div className="ambient-backdrop pointer-events-none fixed inset-0 -z-10" />
 
-      <main className="mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6 lg:px-8">
+      <main className="mx-auto w-full max-w-[1680px] px-6 pb-12 pt-4 lg:px-10">
         <TopNav
           data={data}
           loading={loading}
@@ -261,29 +261,29 @@ export default function HomePage() {
         />
 
         {/* Tight Hero Line */}
-        <section className="mb-5 px-1">
-          <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+        <section className="mb-6">
+          <h1 className="text-3xl font-bold tracking-tight text-white lg:text-4xl">
             <span className="bg-gradient-to-r from-indigo-300 via-blue-200 to-white bg-clip-text text-transparent">
               Give AI a wallet
             </span>{" "}
             without handing over yours.
           </h1>
-          <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-300 sm:text-sm">
+          <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-300">
             Think of it as a company card for your AI: a spending limit, approved recipients, and a kill switch it can&apos;t override.
           </p>
         </section>
 
         {/* Main Dashboard Workspace */}
-        <div className="space-y-5">
+        <div className="space-y-6">
           <StatsAndBudget
             status={status}
             blockedCount={blockedLogs.length}
             loading={loading}
           />
 
-          <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12">
-            {/* Left 7 Cols: Command Console & Recent Transactions */}
-            <div className="space-y-5 lg:col-span-7">
+          <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+            {/* Left Column: Command Console & Recent Transactions */}
+            <div className="space-y-6">
               <div
                 ref={consoleSectionRef}
                 className={`rounded-2xl transition-all ${
@@ -315,8 +315,8 @@ export default function HomePage() {
               />
             </div>
 
-            {/* Right 5 Cols: Emergency Kill Switch & Tabbed Security Monitoring */}
-            <div className="space-y-5 lg:col-span-5">
+            {/* Right Column: Emergency Kill Switch & Tabbed Security Monitoring */}
+            <div className="space-y-6">
               <div
                 ref={killSwitchSectionRef}
                 className={`rounded-2xl transition-all ${
