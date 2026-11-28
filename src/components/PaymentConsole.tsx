@@ -2,7 +2,7 @@
 
 import { FormEvent, RefObject } from "react";
 import {
-  Sparkles,
+  Terminal,
   Send,
   Loader2,
   ArrowRight,
@@ -118,8 +118,8 @@ export function PaymentConsole({
         <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
           <div>
             <h2 className="flex items-center gap-2 text-lg font-semibold text-white">
-              <Sparkles className="h-5 w-5 text-indigo-400" aria-hidden="true" />
-              AI Payment Command Console
+              <Terminal className="h-5 w-5 text-indigo-400" aria-hidden="true" />
+              AI payment command console
             </h2>
             <p className="mt-1 max-w-2xl text-base text-slate-300">
               Send a plain-English payment request. Gemini handles the wording, and your Avalanche contract enforces the limits.
@@ -237,13 +237,13 @@ export function PaymentConsole({
           }`}
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-start gap-4">
+            <div className="flex min-w-0 items-start gap-4">
               {lastResult.outcome === "approved" ? (
                 <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-emerald-400" aria-hidden="true" />
               ) : (
                 <XCircle className="mt-0.5 h-6 w-6 shrink-0 text-red-400" aria-hidden="true" />
               )}
-              <div>
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <span
                     className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider ${
@@ -254,7 +254,7 @@ export function PaymentConsole({
                   >
                     {lastResult.outcome === "approved" ? "Approved" : "Blocked"}
                   </span>
-                  <h3 className="text-base font-bold text-white">
+                  <h3 className="break-all text-base font-bold text-white">
                     {lastResult.amountAvax} AVAX to {lastResult.recipientName}
                   </h3>
                 </div>

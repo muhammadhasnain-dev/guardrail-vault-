@@ -199,9 +199,9 @@ export function StatsAndBudget({
           <div>
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <span className="inline-flex min-w-0 items-center gap-2 text-sm font-semibold text-slate-200">
-                Today&apos;s Spending
+                Today&apos;s spending
                 <InfoTooltip
-                  label="Today's Spending"
+                  label="Today's spending"
                   text="Total AVAX the AI has spent during the current 24-hour window."
                 />
               </span>

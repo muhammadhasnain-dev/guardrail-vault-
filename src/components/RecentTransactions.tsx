@@ -77,10 +77,14 @@ export function RecentTransactions({
                         ) : (
                           <ShieldX className="h-4 w-4 shrink-0 text-red-400" aria-hidden="true" />
                         )}
-                        <div>
-                          <p className="font-medium text-white">
-                            {tx.description || "AI Agent transfer"} to{" "}
-                            <span className="text-slate-200">{tx.recipientName}</span>
+                        <div className="min-w-0">
+                          <p className="break-all font-medium text-white">
+                            {tx.description &&
+                            tx.description
+                              .toLowerCase()
+                              .includes(tx.recipientName.toLowerCase())
+                              ? tx.description
+                              : `${tx.description || "AI agent transfer"} to ${tx.recipientName}`}
                           </p>
                           <p className="font-mono text-xs text-slate-400">
                             {shortAddr(tx.recipientAddress)} · {tx.detail}
