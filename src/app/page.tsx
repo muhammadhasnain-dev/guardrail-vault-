@@ -93,6 +93,10 @@ export default function HomePage() {
 
   useEffect(() => {
     loadStatus(false);
+    const intervalId = setInterval(() => {
+      loadStatus(false);
+    }, 30000);
+    return () => clearInterval(intervalId);
   }, [loadStatus]);
 
   async function runAgentPrompt(inputPrompt: string) {
