@@ -182,7 +182,7 @@ export function TopNav({
             </a>
           )}
 
-          <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] py-0.5 pl-3 pr-1">
+          <div className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] p-1 pl-3">
             <span className="flex items-center gap-1.5 text-[11px] text-slate-300">
               <span className={`h-1.5 w-1.5 rounded-full ${syncStatus.dot}`} />
               <span className="hidden sm:inline">{syncStatus.label}</span>

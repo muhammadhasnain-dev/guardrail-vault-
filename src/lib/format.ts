@@ -21,8 +21,8 @@ export function formatSyncTime(unixMs?: number): string {
   });
 }
 
-export function formatAvax(value: string | number, decimals = 4): string {
+export function formatAvax(value: string | number, decimals = 2): string {
   const num = Number(value);
-  if (!Number.isFinite(num)) return "0.0000";
+  if (!Number.isFinite(num)) return (0).toFixed(decimals);
   return num.toFixed(decimals);
 }

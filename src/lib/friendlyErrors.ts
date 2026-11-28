@@ -23,7 +23,7 @@ export function toFriendlyContractError(rawMessage: string | null | undefined): 
     lower.includes("daily spending limit") ||
     lower.includes("daily limit")
   ) {
-    return "Blocked: daily budget used up";
+    return "Blocked: the daily budget is used up. It resets as the 24-hour window rolls.";
   }
 
   if (

@@ -43,14 +43,18 @@ export function SecurityMonitoring({
   const protectionRules = [
     {
       name: "Per-Transaction Cap",
-      value: hasStatus ? `${status!.perPaymentCapAvax} AVAX max` : "0.1 AVAX default",
+      value: hasStatus
+        ? `${Number(status!.perPaymentCapAvax).toFixed(2)} AVAX max`
+        : "0.10 AVAX default",
       active: hasStatus,
     },
     {
       name: "24h Rolling Budget",
       value: hasStatus
-        ? `${Number(status!.remainingTodayAvax).toFixed(2)} / ${status!.dailyLimitAvax} AVAX left`
-        : "0.3 AVAX default",
+        ? `${Number(status!.remainingTodayAvax).toFixed(2)} / ${Number(
+            status!.dailyLimitAvax
+          ).toFixed(2)} AVAX left`
+        : "0.30 AVAX default",
       active: hasStatus,
     },
     {
@@ -337,7 +341,7 @@ export function SecurityMonitoring({
               <div className="flex items-center justify-between">
                 <span className="text-slate-400">Agent Gas Balance</span>
                 <span className="font-mono text-slate-200">
-                  {Number(status.agentGasBalanceAvax).toFixed(4)} AVAX
+                  {Number(status.agentGasBalanceAvax).toFixed(2)} AVAX
                 </span>
               </div>
             </div>
